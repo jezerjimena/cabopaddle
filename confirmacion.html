@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada — Cabo Paddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #0a1c2e;
+            --teal: #1a5f6e;
+            --gold: #c4a265;
+            --cream: #f7f3ed;
+            --white: #ffffff;
+            --text-medium: #4a4a4a;
+            --shadow-lg: 0 20px 50px rgba(10, 28, 46, 0.14);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 2rem; text-align: center;
+        }
+        .confirmacion-container {
+            background: var(--white); border-radius: 14px;
+            box-shadow: var(--shadow-lg); max-width: 500px; padding: 3rem 2rem;
+        }
+        .icono-confirmacion {
+            width: 80px; height: 80px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        .icono-confirmacion svg { width: 40px; height: 40px; fill: white; }
+        h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep-navy); margin-bottom: 1rem; }
+        p { color: var(--text-medium); margin-bottom: 1rem; }
+        .btn-whatsapp {
+            display: inline-block; background: #25D366; color: white; padding: 0.9rem 2rem;
+            border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmacion-container">
+        <div class="icono-confirmacion">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <h2>¡Reserva confirmada!</h2>
+        <p>Tu anticipo ha sido procesado correctamente. El resto se paga el día de la actividad.</p>
+        <p>Te enviaremos la confirmación por WhatsApp en unos minutos.</p>
+        <a href="https://wa.me/526241366421" class="btn-whatsapp">Enviar mensaje por WhatsApp</a>
+    </div>
+</body>
+</html>

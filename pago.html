@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Seguro — Cabo Paddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #0a1c2e;
+            --teal: #1a5f6e;
+            --gold: #c4a265;
+            --cream: #f7f3ed;
+            --white: #ffffff;
+            --text-medium: #4a4a4a;
+            --shadow-lg: 0 20px 50px rgba(10, 28, 46, 0.14);
+            --border-radius: 14px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 2rem;
+        }
+        .pago-container {
+            background: var(--white); border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg); max-width: 550px; width: 100%;
+        }
+        .pago-header {
+            background: var(--deep-navy); padding: 2.5rem 2rem;
+            text-align: center; color: var(--white);
+        }
+        .pago-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold-light); }
+        .pago-body { padding: 2.5rem 2rem; }
+        .resumen-item {
+            display: flex; justify-content: space-between; margin-bottom: 0.8rem;
+            font-size: 0.95rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;
+        }
+        .resumen-item.anticipo { font-weight: 700; color: var(--deep-navy); font-size: 1.1rem; }
+        .seguro { text-align: center; margin-top: 1.2rem; font-size: 0.8rem; color: var(--text-medium); }
+        .nota { text-align: center; font-size: 0.8rem; color: var(--text-medium); margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="pago-container">
+        <div class="pago-header">
+            <h2>Pago del anticipo</h2>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Tour Privado al Arco de Cabo San Lucas</p>
+        </div>
+        <div class="pago-body" id="resumenPago"></div>
+    </div>
+
+    <script src="https://www.paypal.com/sdk/js?client-id=AS22-3rEB0m4JoQVsnu43a2CcbQJeF5Th-DCC11D2pSbELWj6dKiZ9s5lLhG4wHMkPXMoB2hYclnoFIR&currency=MXN&intent=capture&locale=es-MX"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const nombre = params.get('nombre') || 'No especificado';
+        const adultos = parseInt(params.get('adultos')) || 0;
+        const menores = parseInt(params.get('menores')) || 0;
+        const kayaks = parseInt(params.get('kayaks')) || 0;
+        const tablas = parseInt(params.get('tablas')) || 0;
+        const fecha = params.get('fecha') || 'No especificada';
+        const totalPersonas = adultos + menores;
+        const precioBase = 990;
+        const total = totalPersonas * precioBase;
+        const anticipo = Math.round(total * 0.4);
+        const resto = total - anticipo;
+
+        document.getElementById('resumenPago').innerHTML = `
+            <div class="resumen-item"><span>Nombre</span><span>${nombre}</span></div>
+            <div class="resumen-item"><span>Personas</span><span>${adultos} adultos, ${menores} menores</span></div>
+            <div class="resumen-item"><span>Kayaks / Tablas</span><span>${kayaks} / ${tablas}</span></div>
+            <div class="resumen-item"><span>Fecha</span><span>${fecha}</span></div>
+            <div class="resumen-item"><span>Total del tour</span><span>$${total.toLocaleString('es-MX')} MXN</span></div>
+            <div class="resumen-item anticipo"><span>Anticipo (40%)</span><span>$${anticipo.toLocaleString('es-MX')} MXN</span></div>
+            <div class="resumen-item"><span>Resto el día del tour</span><span>$${resto.toLocaleString('es-MX')} MXN</span></div>
+            <div id="paypal-button-container" style="margin-top: 2rem;"></div>
+            <div class="seguro">🔒 Pago seguro procesado por PayPal · No almacenamos datos de tu tarjeta</div>
+            <div class="nota">Se cobrará el <strong>40%</strong> de anticipo. El resto se paga al inicio de la actividad.</div>
+        `;
+
+        function renderPayPalButton() {
+            paypal.Buttons({
+                createOrder: function() {
+                    return fetch('/.netlify/functions/create-paypal-order', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            totalAnticipo: anticipo,
+                            nombre: nombre,
+                            fecha: fecha,
+                            personas: `${adultos} adultos, ${menores} menores`,
+                            embarcaciones: `${kayaks} kayaks, ${tablas} tablas`
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.error) throw new Error(data.error);
+                        return data.id;
+                    });
+                },
+                onApprove: function(data) {
+                    return fetch('/.netlify/functions/capture-paypal-order', {
+                        method: 'POST',
+                        body: JSON.stringify({ orderID: data.orderID })
+                    })
+                    .then(res => res.json())
+                    .then(captureData => {
+                        window.location.href = 'confirmacion.html';
+                    });
+                },
+                onCancel: function() {
+                    alert('Pago cancelado. Puedes intentarlo de nuevo.');
+                },
+                onError: function(err) {
+                    alert('Error al procesar el pago. Intenta de nuevo.');
+                    console.error(err);
+                }
+            }).render('#paypal-button-container');
+        }
+
+        if (window.paypal) {
+            renderPayPalButton();
+        } else {
+            setTimeout(renderPayPalButton, 500);
+        }
+    </script>
+</body>
+</html>

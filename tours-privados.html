@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Privado al Arco — Cabo Paddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #0a1c2e;
+            --navy: #0f2847;
+            --teal: #1a5f6e;
+            --gold: #c4a265;
+            --gold-light: #dcc89b;
+            --sand: #e8dccf;
+            --cream: #f7f3ed;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --text-light: #7a7a7a;
+            --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --shadow-sm: 0 2px 12px rgba(10, 28, 46, 0.06);
+            --shadow-md: 0 8px 32px rgba(10, 28, 46, 0.10);
+            --shadow-lg: 0 20px 50px rgba(10, 28, 46, 0.14);
+            --border-radius: 14px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1.2rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+            background: rgba(10, 28, 46, 0.92); backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px); box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+        }
+        .navbar-logo-mini { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+        .navbar-logo-mini img { height: 38px; width: auto; }
+        .navbar-logo-mini span {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600;
+            color: var(--white); letter-spacing: 0.04em;
+        }
+        .nav-links { display: flex; list-style: none; gap: 2.8rem; align-items: center; margin-left: auto; }
+        .nav-links a {
+            text-decoration: none; color: var(--white); font-weight: 400; font-size: 0.9rem;
+            letter-spacing: 0.09em; text-transform: uppercase; position: relative; padding: 0.3rem 0;
+            transition: color var(--transition); white-space: nowrap;
+        }
+        .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width var(--transition); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--gold-light); }
+        .nav-cta {
+            background: var(--gold); color: var(--deep-navy) !important; padding: 0.55rem 1.5rem !important;
+            border-radius: 50px; font-weight: 600 !important; letter-spacing: 0.07em !important;
+            transition: all var(--transition) !important; font-size: 0.85rem !important;
+        }
+        .nav-cta:hover { background: #d4b572 !important; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(196,162,101,0.35); }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; z-index: 1001; }
+        .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        @media (max-width: 900px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 75%; max-width: 340px; height: 100vh;
+                background: rgba(10,28,46,0.97); backdrop-filter: blur(20px); flex-direction: column;
+                justify-content: center; gap: 2.2rem; transition: right var(--transition); padding: 3rem;
+                box-shadow: -10px 0 40px rgba(0,0,0,0.3);
+            }
+            .nav-links.active { right: 0; }
+        }
+
+        /* HERO */
+        .hero-interno {
+            position: relative; width: 100%; height: 65vh; min-height: 450px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background-image: url('img_1.jpg');
+            background-size: cover; background-position: center 40%;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(10,28,46,0.65) 0%, rgba(10,28,46,0.4) 50%, rgba(10,28,46,0.7) 100%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 800px; }
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 6vw, 4.5rem);
+            font-weight: 600; color: var(--white); letter-spacing: 0.04em; text-shadow: 0 3px 25px rgba(0,0,0,0.45);
+        }
+        .hero-sub { font-weight: 300; font-size: 1.1rem; color: var(--sand); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.8rem; }
+        .hero-divider { width: 70px; height: 2px; background: var(--gold); margin: 1.8rem auto; }
+
+        /* SECCIONES */
+        .section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+        @media (max-width: 768px) { .section { padding: 3.5rem 1.4rem; } }
+        .section-label { font-weight: 500; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.7rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 600; color: var(--deep-navy); line-height: 1.15; margin-bottom: 1rem; }
+        .section-divider { width: 55px; height: 2px; background: var(--gold); margin-bottom: 2rem; }
+        .section-text { font-size: 1rem; color: var(--text-medium); line-height: 1.8; max-width: 700px; }
+
+        /* ITINERARIO */
+        .itinerario-lista { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; position: relative; padding-left: 2rem; border-left: 2px solid var(--gold-light); }
+        .itinerario-paso { position: relative; padding-left: 2.2rem; }
+        .itinerario-paso::before { content: ''; position: absolute; left: -2.6rem; top: 0.35rem; width: 18px; height: 18px; background: var(--gold); border-radius: 50%; border: 3px solid var(--white); box-shadow: 0 0 0 3px var(--gold-light); z-index: 2; }
+        .itinerario-hora { font-size: 0.8rem; font-weight: 600; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; }
+        .itinerario-paso h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--deep-navy); margin-bottom: 0.25rem; }
+        .itinerario-paso p { font-size: 0.95rem; color: var(--text-medium); line-height: 1.7; }
+
+        /* DETALLES */
+        .detalles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .detalle-item { background: var(--white); border-radius: var(--border-radius); padding: 1.8rem 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.04); transition: all var(--transition); }
+        .detalle-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .detalle-icono { width: 44px; height: 44px; border-radius: 50%; background: rgba(26,95,110,0.07); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+        .detalle-icono svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+        .detalle-item h5 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--deep-navy); margin-bottom: 0.4rem; }
+        .detalle-item p { font-size: 0.9rem; color: var(--text-medium); line-height: 1.6; }
+
+        /* INCLUYE / QUÉ LLEVAR */
+        .incluye-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+        .incluye-card { background: var(--white); border-radius: 10px; padding: 1.2rem 1.3rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.03); transition: all var(--transition); }
+        .incluye-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .incluye-icon { width: 36px; height: 36px; background: rgba(196,162,101,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .incluye-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; }
+        .incluye-card span { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+        .llevar-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin-top: 1.5rem; list-style: none; }
+        .llevar-lista li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; color: var(--text-medium); background: var(--white); padding: 0.7rem 1.2rem; border-radius: 8px; box-shadow: var(--shadow-sm); }
+        .llevar-lista li svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 1.4rem 0; cursor: pointer; transition: all 0.3s ease; }
+        .faq-pregunta { font-weight: 600; font-size: 1rem; color: #0a1c2e; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .faq-pregunta svg { width: 20px; height: 20px; stroke: #1a5f6e; transition: transform 0.3s ease; flex-shrink: 0; margin-left: 1rem; }
+        .faq-item.active .faq-pregunta svg { transform: rotate(45deg); }
+        .faq-respuesta { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; font-size: 0.95rem; color: #4a4a4a; line-height: 1.6; }
+        .faq-item.active .faq-respuesta { max-height: 200px; padding-top: 0.6rem; }
+
+        /* GALERÍA */
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .galeria-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; transition: transform 0.3s ease; }
+        .galeria-grid img:hover { transform: scale(1.02); }
+
+        /* BARRA DE CONFIANZA */
+        .confianza-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0; }
+        .confianza-item { text-align: center; max-width: 200px; }
+        .confianza-icono { width: 50px; height: 50px; border-radius: 50%; background: rgba(26,95,110,0.07); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem; }
+        .confianza-icono svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.6; }
+        .confianza-item span { font-size: 0.85rem; font-weight: 500; color: var(--deep-navy); }
+
+        /* BOTÓN */
+        .reserva-cta { text-align: center; margin: 3rem 0 1rem; }
+        .btn-reserva {
+            display: inline-block; background: var(--gold); color: var(--deep-navy); font-weight: 600;
+            font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem 2.8rem;
+            border-radius: 50px; text-decoration: none; transition: all var(--transition); box-shadow: 0 6px 22px rgba(196,162,101,0.3);
+        }
+        .btn-reserva:hover { background: #d4b572; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(196,162,101,0.5); }
+
+        .footer { background: var(--deep-navy); color: var(--sand); text-align: center; padding: 3rem 2rem; font-size: 0.9rem; }
+        .footer a { color: var(--gold-light); text-decoration: none; }
+        .footer a:hover { color: var(--gold); }
+        .bg-cream { background: var(--cream); }
+        .bg-white { background: var(--white); }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── BURBUJA FLOTANTE DE WHATSAPP ───── */
+.burbuja-whatsapp {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+.burbuja-whatsapp:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(37, 211, 102, 0.6);
+}
+.burbuja-whatsapp svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+/* Efecto de pulso suave */
+@keyframes pulsoBurbuja {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.burbuja-whatsapp {
+    animation: pulsoBurbuja 2.5s infinite;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-logo-mini">
+            <img src="LOGO_TABLA_CABOPADDLE-removebg.png" alt="Logo Cabo Paddle" width="50">
+            <span>Cabo Paddle</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#actividades">Actividades</a></li>
+            <li><a href="index.html#por-que">Nosotros</a></li>
+            <li><a href="reservas.html" class="nav-cta">Reservar</a></li>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+
+    <section class="hero-interno">
+        <div class="hero-bg"></div><div class="hero-overlay"></div>
+        <div class="hero-content"><h1>Tour Privado al Arco</h1><p class="hero-sub">Una experiencia íntima frente al ícono de Los Cabos</p><div class="hero-divider"></div></div>
+    </section>
+
+    <section class="section bg-cream" id="informacion">
+        
+        <p class="section-label fade-in">La Experiencia</p>
+        <h2 class="section-title fade-in">Mucho más que un paseo en paddle</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-text fade-in">
+            Nuestro <strong>Tour Privado al Arco de Cabo San Lucas</strong> está diseñado para quienes buscan una conexión auténtica con el paisaje, lejos de las multitudes. Remarás junto a un guía local certificado que te llevará por las aguas cristalinas del Pacífico y el Mar de Cortés hasta el emblemático Arco, la formación rocosa más famosa de Baja California Sur. Disfruta de paradas estratégicas para hacer snorkel, tomar fotografías inolvidables y contemplar la vida marina en su hábitat natural. Ideal para parejas, familias o grupos pequeños que desean una vivencia personalizada y segura.
+        </p>
+        <span style="
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep-navy);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+">
+    TU Eliges: Kayak o Paddle Board
+</span>
+    </section>
+
+    <section class="section bg-white" id="itinerario">
+        <p class="section-label fade-in">Recorrido</p>
+        <h2 class="section-title fade-in">Itinerario del tour</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-text fade-in" style="margin-bottom: 1.5rem;">
+            Cada salida se adapta al ritmo del grupo y a las condiciones del mar, pero este es el esquema habitual de nuestra travesía de 2 horas.
+        </p>
+        <div class="itinerario-lista fade-in">
+            <div class="itinerario-paso">
+                <span class="itinerario-hora">Inicio</span>
+                <h4>Bienvenida y equipo</h4>
+                <p>Nos encontramos en Playa La Empacadora o Playa El Médano (según prefieras). Te entregamos tu tabla o Kayak, remo y chaleco salvavidas. Recibirás una breve introducción técnica y de seguridad por parte de tu guía certificado.</p>
+            </div>
+            <div class="itinerario-paso">
+                <span class="itinerario-hora">15 min</span>
+                <h4>Remada hacia el Arco</h4>
+                <p>Comenzamos a remar bordeando la costa rocosa. Durante el trayecto observarás formaciones geológicas impresionantes, aves marinas y probablemente leones marinos. El guía compartirá datos curiosos de la región.</p>
+            </div>
+            <div class="itinerario-paso">
+                <span class="itinerario-hora">45 min</span>
+                <h4>El Arco y snorkel</h4>
+                <p>Llegamos frente al famoso Arco. Nos detenemos para tomar fotos increíbles y, si el mar lo permite, nos colocamos el equipo de snorkel para explorar la vida marina: peces tropicales, estrellas de mar y corales.</p>
+            </div>
+            <div class="itinerario-paso">
+                <span class="itinerario-hora">1h 30min</span>
+                <h4>Regreso y relax</h4>
+                <p>Iniciamos el camino de vuelta con una remada tranquila, aprovechando para hidratarnos y disfrutar del paisaje. Llegamos al punto de encuentro aproximadamente a los 120 minutos.</p>
+            </div>
+            <div class="itinerario-paso">
+                <span class="itinerario-hora">2h</span>
+                <h4>Fin del tour</h4>
+                <p>Devolvemos el equipo y compartimos las fotos tomadas durante el recorrido. Recibirás recomendaciones para seguir explorando la zona.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DEL TOUR -->
+    <section class="section bg-cream" id="galeria-tour">
+        <p class="section-label fade-in">Galería</p>
+        <h2 class="section-title fade-in">Así se vive el tour</h2>
+        <div class="section-divider fade-in"></div>
+        <div class="galeria-grid fade-in">
+            <img src="IMG_1.jpg" alt="Tour privado"><img src="IMG_2.png" alt="Snorkel en el Arco"><img src="IMG_3.png" alt="Remando al atardecer"><img src="IMG_4.png" alt="Grupo disfrutando">
+        </div>
+    </section>
+
+    <section class="section bg-white" id="detalles">
+        <p class="section-label fade-in">Info práctica</p>
+        <h2 class="section-title fade-in">Detalles de la actividad</h2>
+        <div class="section-divider fade-in"></div>
+        <div class="detalles-grid fade-in">
+            <div class="detalle-item">
+                <div class="detalle-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <h5>Duración</h5>
+                <p>2 horas en total, incluyendo preparación, recorrido y devolución del equipo.</p>
+            </div>
+            <div class="detalle-item">
+                <div class="detalle-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+                <h5>Idiomas</h5>
+                <p>Español e inglés. Tu guía domina ambos idiomas para que no te pierdas ningún detalle.</p>
+            </div>
+            <div class="detalle-item">
+                <div class="detalle-icono"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <h5>Punto de encuentro</h5>
+                <p>Playa La Empacadora o Playa El Médano. Te confirmaremos la ubicación exacta al reservar.</p>
+            </div>
+            <div class="detalle-item">
+                <div class="detalle-icono"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M3 20v-1a4 4 0 014-4h4a4 4 0 014 4v1"/></svg></div>
+                <h5>Grupo máximo</h5>
+                <p>10 personas máximo por tour, garantizando una experiencia personalizada y segura.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-cream" id="incluye">
+        <p class="section-label fade-in">Tu paquete</p>
+        <h2 class="section-title fade-in">¿Qué incluye el tour?</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-text fade-in" style="margin-bottom: 1rem;">Nos encargamos de todo para que solo te preocupes por disfrutar.</p>
+        <div class="incluye-grid fade-in">
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><line x1="7" y1="8" x2="7" y2="4"/><line x1="17" y1="8" x2="17" y2="4"/></svg></div><span>Tablas de paddle board o Kayaks</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span>Remos ajustables</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2C20 17.5 12 22 12 22z"/></svg></div><span>Chaleco salvavidas</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a6 6 0 0112 0v1"/></svg></div><span>Guía certificado</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><span>Botella de agua, Cafe y Frutas</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><span>Snorkels</span></div>
+            <div class="incluye-card"><div class="incluye-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><span>Fotos del recorrido</span></div>
+        </div>
+    </section>
+
+    <section class="section bg-white" id="que-llevar">
+        <p class="section-label fade-in">Preparativos</p>
+        <h2 class="section-title fade-in">¿Qué llevar?</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-text fade-in" style="margin-bottom: 1.5rem;">Para que tu experiencia sea perfecta, te recomendamos traer lo siguiente:</p>
+        <ul class="llevar-lista fade-in">
+            <li><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Protector solar biodegradable</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>Traje de baño puesto</li>
+            <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Toalla ligera</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>Sandalias acuáticas</li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Gorra o sombrero</li>
+            <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="2" x2="8" y2="4"/><line x1="16" y1="2" x2="16" y2="4"/></svg>Lentes de sol con correa</li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg>¡Actitud aventurera!</li>
+        </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-cream" id="faq">
+        <p class="section-label fade-in">FAQ</p>
+        <h2 class="section-title fade-in">Preguntas frecuentes</h2>
+        <div class="section-divider fade-in"></div>
+        <div class="faq-item fade-in"><div class="faq-pregunta">¿Necesito experiencia previa? <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="faq-respuesta"><p>Para nada. Nuestros guías te enseñan lo básico antes de zarpar. El tour es apto para todas las edades y niveles.</p></div></div>
+        <div class="faq-item fade-in"><div class="faq-pregunta">¿Qué pasa si hay mal clima? <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="faq-respuesta"><p>La seguridad es primero. Si el mar está peligroso, reagendamos sin costo o te reembolsamos el 100%.</p></div></div>
+        <div class="faq-item fade-in"><div class="faq-pregunta">¿Puedo ir solo o en pareja? <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="faq-respuesta"><p>Operamos con grupos de mínimo 4 participantes. Si son menos, contáctanos para anotarlos y unirlos a un grupo abierto, o bien, pueden reservar una salida exclusiva asumiendo el costo mínimo del tour.</p></div></div>
+        <div class="faq-item fade-in"><div class="faq-pregunta">¿Las fotos se entregan el mismo día? <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="faq-respuesta"><p>Sí, te compartimos todas las fotos por WhatsApp o correo al terminar el tour.</p></div></div>
+    </section>
+
+    <!-- PRECIO -->
+    <section class="section bg-white" style="padding: 2rem 2.5rem; text-align: center;">
+        <p class="section-label fade-in">Inversión</p>
+        <h2 class="section-title fade-in" style="font-size: 2.4rem;">Desde $990 MXN <span style="font-size: 1.1rem; font-weight: 400; color: var(--text-medium);">por persona</span></h2>
+        <p class="section-text fade-in" style="margin: 0.8rem auto 0; max-width: 550px;">El precio final se ajusta según el tamaño de tu grupo (máximo 10 personas). Escríbenos para recibir una cotización exacta y sin compromiso.</p>
+    </section>
+
+    <!-- BARRA DE CONFIANZA -->
+    <div class="section bg-white" style="padding: 2rem 2.5rem;">
+        <div class="confianza-grid fade-in">
+            <div class="confianza-item"><div class="confianza-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a6 6 0 0112 0v1"/></svg></div><span>Grupos reducidos</span></div>
+            <div class="confianza-item"><div class="confianza-icono"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg></div><span>Guías certificados locales</span></div>
+            <div class="confianza-item"><div class="confianza-icono"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/></svg></div><span>Equipo premium</span></div>
+        </div>
+    </div>
+
+    <div class="reserva-cta fade-in">
+        <a href="reservas.html" class="btn-reserva">Reserva esta Actividad</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-logo-sm">
+            <img src="LOGO_TABLA_CABOPADDLE-removebg.png" alt="Cabo Paddle" style="height:40px; width:auto; opacity:0.7;">
+        </div>
+        <p>&copy; 2026 <strong>Cabo Paddle</strong> — Cabo San Lucas, B.C.S., México</p>
+        <p><a href="https://wa.me/526241366421">WhatsApp</a> · <a href="mailto:cabopaddle@gmail.com">cabopaddle@gmail.com</a></p>
+    </footer>
+
+    <!-- Burbuja flotante de WhatsApp -->
+<a href="https://wa.me/526241366421?text=Hola%20Cabo%20Paddle%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" class="burbuja-whatsapp" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+        document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }));
+
+        // FAQ
+        document.querySelectorAll('.faq-item').forEach(item => item.addEventListener('click', () => item.classList.toggle('active')));
+
+        // Animaciones fade-in
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.15 });
+        fadeEls.forEach(el => observer.observe(el));
+        window.addEventListener('load', () => { fadeEls.forEach(el => { const rect = el.getBoundingClientRect(); if(rect.top < window.innerHeight - 60) el.classList.add('visible'); }); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaboPaddle — Tours en la Bahia de Cabo San Lucas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #0a1c2e;
+            --navy: #0f2847;
+            --teal: #1a5f6e;
+            --gold: #c4a265;
+            --gold-light: #dcc89b;
+            --sand: #e8dccf;
+            --cream: #f7f3ed;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --text-light: #7a7a7a;
+            --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --shadow-sm: 0 2px 12px rgba(10, 28, 46, 0.06);
+            --shadow-md: 0 8px 32px rgba(10, 28, 46, 0.10);
+            --shadow-lg: 0 20px 50px rgba(10, 28, 46, 0.14);
+            --border-radius: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ──────────────────────── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 28, 46, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 0.8rem 2.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .navbar-logo-mini {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: all var(--transition);
+            pointer-events: none;
+        }
+        .navbar.scrolled .navbar-logo-mini {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .navbar-logo-mini svg {
+            width: 34px;
+            height: 34px;
+        }
+        .navbar-logo-mini span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.8rem;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: color var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--deep-navy) !important;
+            padding: 0.55rem 1.5rem !important;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            letter-spacing: 0.07em !important;
+            transition: all var(--transition) !important;
+            font-size: 0.85rem !important;
+        }
+        .nav-cta:hover {
+            background: #d4b572 !important;
+            color: var(--deep-navy) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(196, 162, 101, 0.35);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Botón hamburguesa móvil */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            .navbar.scrolled {
+                padding: 0.7rem 1.5rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 340px;
+                height: 100vh;
+                background: rgba(10, 28, 46, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.2rem;
+                transition: right var(--transition);
+                padding: 3rem;
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1rem;
+                letter-spacing: 0.1em;
+            }
+            .nav-cta {
+                display: inline-block;
+                text-align: center;
+            }
+        }
+
+        /* ── HERO SECTION ────────────────── */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('IMG_1.JPG');
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
+            transform: scale(1.03);
+            animation: subtleZoom 18s ease-in-out infinite alternate;
+        }
+        @keyframes subtleZoom {
+            from {
+                transform: scale(1.03);
+            }
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(10, 28, 46, 0.55) 0%,
+                    rgba(10, 28, 46, 0.38) 40%,
+                    rgba(10, 28, 46, 0.60) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .hero-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .hero-logo svg {
+            width: 75px;
+            height: 75px;
+            filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.35));
+        }
+        .hero-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.2rem, 7vw, 5.5rem);
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-shadow: 0 3px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            color: var(--sand);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 0.6rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-divider {
+            width: 70px;
+            height: 2px;
+            background: var(--gold);
+            margin: 2rem auto;
+            border-radius: 1px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            padding: 0.9rem 2.6rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .hero-cta:hover {
+            background: var(--gold);
+            color: var(--deep-navy);
+            border-color: var(--gold);
+            box-shadow: 0 8px 28px rgba(196, 162, 101, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounceDown 2.2s ease-in-out infinite;
+        }
+        .hero-scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            border-radius: 20px;
+            position: relative;
+        }
+        .hero-scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 12px;
+            background: var(--white);
+            border-radius: 3px;
+            animation: scrollDot 2.2s ease-in-out infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+        @keyframes scrollDot {
+            0%,
+            100% {
+                top: 8px;
+                opacity: 1;
+            }
+            50% {
+                top: 22px;
+                opacity: 0.3;
+            }
+        }
+
+        /* ── SECCIONES GENERALES ─────────── */
+        .section {
+            padding: 6rem 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 1.4rem;
+            }
+        }
+
+        .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 0.7rem;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+            font-weight: 600;
+            color: var(--deep-navy);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+        .section-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+        .section-divider {
+            width: 55px;
+            height: 2px;
+            background: var(--gold);
+            margin-bottom: 2.5rem;
+            border-radius: 1px;
+        }
+
+        /* ── ACTIVIDADES / SERVICIOS ─────── */
+        #actividades {
+            background: var(--white);
+        }
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .servicio-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .servicio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(196, 162, 101, 0.3);
+        }
+
+        .servicio-imagen {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .servicio-body {
+            padding: 1.8rem 1.6rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .servicio-icono {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(26, 95, 110, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .servicio-icono svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--teal);
+            fill: none;
+            stroke-width: 1.8;
+        }
+        .servicio-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.02em;
+        }
+        .servicio-card p {
+            font-size: 0.92rem;
+            color: var(--text-medium);
+            line-height: 1.65;
+            flex: 1;
+            margin-bottom: 1.2rem;
+        }
+        .servicio-link {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color var(--transition);
+        }
+        .servicio-link:hover {
+            color: var(--gold);
+        }
+        .servicio-link svg {
+            width: 14px;
+            height: 14px;
+            transition: transform var(--transition);
+        }
+        .servicio-link:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* ── POR QUÉ ELEGIRNOS ──────────── */
+        #por-que {
+            background: var(--cream);
+        }
+        .razones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+        .razon-item {
+            text-align: left;
+            padding: 1.5rem 0;
+        }
+        .razon-icono {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            transition: all var(--transition);
+        }
+        .razon-item:hover .razon-icono {
+            background: var(--deep-navy);
+            box-shadow: var(--shadow-md);
+        }
+        .razon-item:hover .razon-icono svg {
+            stroke: var(--gold);
+        }
+        .razon-icono svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--teal);
+            fill: none;
+            stroke-width: 1.6;
+            transition: stroke var(--transition);
+        }
+        .razon-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.02em;
+        }
+        .razon-item p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        /* ── GALERÍA ─────────────────────── */
+        #galeria {
+            background: var(--white);
+        }
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 280px 200px 280px;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        @media (max-width: 900px) {
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+                gap: 0.6rem;
+            }
+        }
+        @media (max-width: 500px) {
+            .galeria-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem;
+            }
+        }
+        .galeria-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .galeria-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+            z-index: 2;
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .galeria-item:hover img {
+            transform: scale(1.08);
+        }
+        /* Variación de tamaños */
+        .galeria-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+        .galeria-item:nth-child(4) {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+        .galeria-item:nth-child(5) {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+        .galeria-item:nth-child(6) {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+        @media (max-width: 900px) {
+            .galeria-item:nth-child(1),
+            .galeria-item:nth-child(4) {
+                grid-column: span 2;
+            }
+            .galeria-item:nth-child(5),
+            .galeria-item:nth-child(6) {
+                grid-column: span 1;
+            }
+        }
+
+        /* ── FOOTER ──────────────────────── */
+        .footer {
+            background: var(--deep-navy);
+            color: var(--sand);
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+        .footer p {
+            margin: 0.3rem 0;
+            opacity: 0.75;
+        }
+        .footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        .footer a:hover {
+            color: var(--gold);
+        }
+        .footer-logo-sm {
+            margin-bottom: 1rem;
+        }
+        .footer-logo-sm svg {
+            width: 40px;
+            height: 40px;
+            opacity: 0.7;
+        }
+
+        /* ── ANIMACIONES DE ENTRADA ─────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── UTILIDADES ─────────────────── */
+        .text-center {
+            text-align: center;
+        }
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ── SUBMENÚ DESPLEGABLE ───────────── */
+.submenu-container {
+    position: relative;
+}
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 28, 46, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+    min-width: 210px;
+    display: none;
+    flex-direction: column;
+    gap: 0.2rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    z-index: 1001;
+    border: 1px solid rgba(196, 162, 101, 0.15);
+}
+.submenu-container:hover .submenu {
+    display: flex;
+}
+.submenu a {
+    display: block;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    color: var(--sand) !important;
+    text-transform: uppercase;
+    transition: all var(--transition);
+    white-space: nowrap;
+    text-decoration: none;
+}
+.submenu a:hover {
+    background: rgba(196, 162, 101, 0.18);
+    color: var(--gold-light) !important;
+}
+.submenu a::after {
+    display: none !important;
+}
+
+/* En móvil, el submenú se muestra en línea */
+@media (max-width: 900px) {
+    .submenu {
+        position: static;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        padding: 0.3rem 0 0.3rem 1.2rem;
+        backdrop-filter: none;
+    }
+    .submenu a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0;
+    }
+}
+
+/* ── BURBUJA FLOTANTE DE WHATSAPP ───── */
+.burbuja-whatsapp {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+.burbuja-whatsapp:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(37, 211, 102, 0.6);
+}
+.burbuja-whatsapp svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+/* Efecto de pulso suave */
+@keyframes pulsoBurbuja {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.burbuja-whatsapp {
+    animation: pulsoBurbuja 2.5s infinite;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ NAVBAR ═══════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-logo-mini">
+            <!-- Logo pequeño para cuando se hace scroll -->
+             <img src="LOGO_TABLA_CABOPADDLE-removebg.png" alt="Logo Cabo Paddle" width="60">
+            </svg>
+            <span>Cabo Paddle</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio" class="active">Inicio</a></li>
+            <li class="submenu-container">
+    <a href="#actividades">Actividades</a>
+    <div class="submenu">
+        <a href="tours-privados.html">Tour Privado</a>
+        <a href="COLABORACIONES.html">Colaboraciones</a>
+    </div>
+</li>
+            <li><a href="#por-que">Nosotros</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="https://wa.me/526241366421?text=Hola%20Cabo%20Paddle%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20tours" target="_blank" rel="noopener" class="nav-cta">Contactar</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <!-- Logo principal -->
+                <img src="LOGO_TABLA_CABOPADDLE-removebg.png" alt="Logo Cabo Paddle" width="60">
+                    <circle cx="40" cy="40" r="36" stroke="#c4a265" stroke-width="2.2" fill="none"/>
+                    <circle cx="40" cy="40" r="30" stroke="#c4a265" stroke-width="0.8" fill="none" opacity="0.5"/>
+                    <!-- Silueta de paddle board simplificada -->
+                    <ellipse cx="40" cy="44" rx="24" ry="5" stroke="#e8dccf" stroke-width="2" fill="none"/>
+                    <line x1="40" y1="14" x2="40" y2="39" stroke="#e8dccf" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M30 20 L40 14 L50 20" stroke="#e8dccf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Remo -->
+                    <line x1="52" y1="30" x2="60" y2="55" stroke="#c4a265" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="57" rx="6" ry="3" stroke="#c4a265" stroke-width="2" fill="none" transform="rotate(-20 62 57)"/>
+                </svg>
+                <h1 class="hero-logo-text">Cabo Paddle</h1>
+            </div>
+            <p class="hero-tagline">Experiencias únicas frente a la Bahia de Cabo San Lucas</p>
+            <div class="hero-divider"></div>
+            <a href="#actividades" class="hero-cta">Descubrir</a>
+          <div class="hero-content">
+                <p style="color: var(--sand); font-size: 0.85rem; margin-bottom: 1.5rem; letter-spacing: 0.05em;">★ Más de 150 Actividades realizados ★</p>
+        </div>
+        </div><div class="hero-scroll-indicator" aria-hidden="true">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ACTIVIDADES ═══════════════ -->
+    <section class="section" id="actividades">
+        <p class="section-label fade-in">Nuestros Servicios</p>
+        <h2 class="section-title fade-in">Actividades diseñadas para ti</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-subtitle fade-in">
+            Desde travesías privadas hasta renta de equipo profesional, cada experiencia está pensada para que descubras la magia del Arco desde el mar.
+        </p>
+        <div class="servicios-grid">
+            <!-- Servicio 1: Tour Privado -->
+            <div class="servicio-card fade-in">
+                <img src="IMG_3.png" alt="Tour privado en paddle board" class="servicio-imagen">
+                               
+                <div class="servicio-body">
+                    <div class="servicio-icono">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+                    </div>
+                    <h3>Actividades en Kayak o Paddle</h3>
+                    <p>Vive una travesía exclusiva hacia el emblemático Arco de Cabo San Lucas. Guiado por expertos locales, con atención personalizada y ritmo a tu medida. Ideal para parejas, familias o grupos pequeños que buscan una conexión auténtica con el paisaje.</p>
+                    <a href="tours-privados.html" class="servicio-link">
+    Más información
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 20"/></svg>
+</a>
+<a href="reservas.html" style="
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--gold);
+    color: var(--deep-navy);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all var(--transition);
+    align-self: flex-start;
+">Reservar ahora</a>
+            </div>
+            </div>
+        
+            <!-- Servicio 3: Colaboraciones -->
+            <div class="servicio-card fade-in">
+                <img
+                img src="IMG_5.png"
+                alt="Colaboraciones y eventos grupales de paddle board"
+                class="servicio-imagen"
+                loading="lazy"
+                >
+                <div class="servicio-body">
+                    <div class="servicio-icono">
+                        <svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M3 20v-1a4 4 0 014-4h4a4 4 0 014 4v1"/><path d="M13 20v-1a4 4 0 014-4h1a3 3 0 013 3v2"/></svg>
+                    </div>
+                    <h3>Colaboraciones & Eventos</h3>
+                    <p>¿Eres hotel, agencia, creador de contenido u organizador de eventos? Creamos alianzas a la medida para ofrecer experiencias memorables a tus clientes. Paquetes grupales, sesiones fotográficas, team building y más.</p>
+                    <a href="COLABORACIONES.html" class="servicio-link">
+                        Más información
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+        </div>
+    </section>
+
+    <!-- ═══════════════ POR QUÉ ELEGIRNOS ═══════════════ -->
+    <section class="section" id="por-que">
+        <p class="section-label fade-in">Por qué CaboPaddle</p>
+        <h2 class="section-title fade-in">Razones para elegirnos</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-subtitle fade-in">
+            No somos la opción más grande, pero sí la más comprometida. Cada detalle cuenta cuando estás en el agua.
+        </p>
+        <div class="razones-grid">
+            <div class="razon-item fade-in">
+                <div class="razon-icono">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <h4>Guías locales certificados</h4>
+                <p>Nuestro equipo conoce cada rincón de la bahía. Seguridad, historias y los mejores ángulos del Arco garantizados.</p>
+            </div>
+            <div class="razon-item fade-in">
+                <div class="razon-icono">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h4>Equipo de primera calidad</h4>
+                <p>Tablas rígidas e inflables de grado profesional, remos de fibra de carbono y chalecos cómodos. Tu experiencia merece lo mejor.</p>
+            </div>
+            <div class="razon-item fade-in">
+                <div class="razon-icono">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <h4>Atención personalizada</h4>
+                <p>Grupos reducidos. Nos adaptamos a tu nivel y ritmo. No importa si es tu primera vez o si ya eres un experto.</p>
+            </div>
+            <div class="razon-item fade-in">
+                <div class="razon-icono">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h4>Ubicación inmejorable</h4>
+                <p>Partimos desde el mejor punto de la bahía de Cabo San Lucas, a minutos del Arco. Menos trayecto, más aventura.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ GALERÍA ═══════════════ -->
+    <section class="section" id="galeria">
+        <p class="section-label fade-in">Galería</p>
+        <h2 class="section-title fade-in">Momentos que hablan por sí solos</h2>
+        <div class="section-divider fade-in"></div>
+        <p class="section-subtitle fade-in">
+            Así se ve la experiencia Cabo Paddle. Atardeceres, aguas turquesas y sonrisas que lo dicen todo.
+        </p>
+        <div class="galeria-grid">
+            <div class="galeria-item fade-in">
+                <img src="IMG_10.JPEG" alt="Playa y Arco de Cabo San Lucas desde el agua" loading="lazy">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="IMG_8.JPEG" alt="Personas remando en paddle board al atardecer" loading="lazy">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="IMG_6.JPEG" alt="Vista cercana del Arco de Cabo San Lucas" loading="lazy">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="IMG_11.PNG" alt="Grupo de paddle board en aguas cristalinas" loading="lazy">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="IMG_7.JPEG" alt="Mujer remando en paddle board con paisaje de fondo" loading="lazy">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="IMG_14.JPEG" alt="Tablas de paddle board alineadas en la playa" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+        <div class="footer-logo-sm">
+            <IMG src="LOGO_TABLA_CABOPADDLE-removebg.png" alt="Logo Cabo Paddle" width="100">
+                <circle cx="20" cy="20" r="18" stroke="#c4a265" stroke-width="1.6" fill="none"/>
+                <ellipse cx="20" cy="24" rx="14" ry="3.5" stroke="#e8dccf" stroke-width="1.5" fill="none"/>
+                <line x1="20" y1="6" x2="20" y2="20" stroke="#e8dccf" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <p>&copy; 2026 <strong>Cabo Paddle</strong> — Cabo San Lucas, B.C.S., México</p>
+        <p>
+            <a href="https://wa.me/52241366421?text=Hola%20Cabo%20Paddle%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20tours" target="_blank" rel="noopener">
+                WhatsApp: +52 624 123 4567
+            </a>
+            &nbsp;·&nbsp;
+            <a href="mailto:cabopaddle@gmail.com">cabopaddle@gmail.com</a>
+        </p>
+    </footer>
+
+    <!-- Burbuja flotante de WhatsApp -->
+<a href="https://wa.me/526241366421?text=Hola%20Cabo%20Paddle%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" class="burbuja-whatsapp" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    <script>
+        // ── Navbar scroll effect ──────────────────
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const allNavLinks = navLinks.querySelectorAll('a');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ── Hamburger menú móvil ──────────────────
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (móvil)
+        allNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // ── Animaciones de entrada (Intersection Observer) ──
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Activar animaciones para elementos visibles al cargar
+        window.addEventListener('load', () => {
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 60) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+
+        // ── Navegación suave para enlaces internos ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = navbar.offsetHeight + 10;
+                    const position = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: position, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ── Actualizar enlace activo al hacer scroll ──
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            allNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
